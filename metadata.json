@@ -1,0 +1,6 @@
+{
+  "name": "Automobile Personal Injury Case CRM",
+  "description": "Enterprise-grade CRM for personal injury law practices specializing in automobile accidents, featuring an AI case analyst, medical specials calculator, accident severity sandbox, and dialer.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,74 @@
+{
+  "entities": {
+    "case": {
+      "title": "CaseRecord",
+      "description": "Represents an individual automobile accident litigation case record containing client information, treatment ledger, speeds, documents, and historical events.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "orgId": { "type": "string" },
+        "clientName": { "type": "string" },
+        "clientAge": { "type": "number" },
+        "clientPhone": { "type": "string" },
+        "clientEmail": { "type": "string" },
+        "accidentDate": { "type": "string" },
+        "accidentType": { "type": "string" },
+        "accidentDescription": { "type": "string" },
+        "impactSpeedClient": { "type": "number" },
+        "impactSpeedDefendant": { "type": "number" },
+        "vehicleClient": { "type": "string" },
+        "vehicleDefendant": { "type": "string" },
+        "insuranceClient": { "type": "string" },
+        "insuranceDefendant": { "type": "string" },
+        "policyLimitClient": { "type": "number" },
+        "policyLimitDefendant": { "type": "number" },
+        "adjusterName": { "type": "string" },
+        "adjusterPhone": { "type": "string" },
+        "adjusterEmail": { "type": "string" },
+        "caseStatus": { "type": "string" },
+        "lastOffer": { "type": "number" },
+        "lastDemand": { "type": "number" },
+        "notes": { "type": "string" },
+        "liensResolved": { "type": "boolean" },
+        "citationIssued": { "type": "string" },
+        "liabilitySplit": { "type": "number" },
+        "priority": { "type": "string" }
+      },
+      "required": ["id", "orgId", "clientName", "caseStatus"]
+    },
+    "organization": {
+      "title": "OrganizationProfile",
+      "description": "Represents an law firm organization registered on the platform",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" }
+      },
+      "required": ["id", "name"]
+    },
+    "subscription": {
+      "title": "StripeSubscriptionStatus",
+      "description": "Tracks Stripe subscriptions for registered organizations",
+      "type": "object",
+      "properties": {
+        "orgId": { "type": "string" },
+        "active": { "type": "boolean" }
+      },
+      "required": ["orgId", "active"]
+    }
+  },
+  "firestore": {
+    "/cases/{caseId}": {
+      "schema": "case",
+      "description": "Collection of auto litigation files separated by legal firm organization identifiers"
+    },
+    "/organizations/{orgId}": {
+      "schema": "organization",
+      "description": "Collection of law firms or legal groups using the platform"
+    },
+    "/subscriptions/{subId}": {
+      "schema": "subscription",
+      "description": "Stripe pricing subscription records for different practitioner groups"
+    }
+  }
+}
